@@ -27,8 +27,8 @@ jobs:
 
       - uses: supabase/setup-cli@v3
         with:
-          # CLI 3.x, config.toml'daki [inbucket] bölümünü reddediyor; geçiş ayrı yapılacak.
-          version: 2.122.1
+          # 4.x (şu an "next") yapılandırmada yeni kırılmalar getirebilir; sürpriz olmasın diye sabit.
+          version: 3.6.0
 
       - name: supabase start
         run: supabase start
