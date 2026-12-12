@@ -1,4 +1,2 @@
-# GitHub dil istatistiği: tasarım sayfası (gömülü fontlarla ~3,7 MB) ve belgeler kod sayılmaz;
-# böylece depo dili Dart görünür.
-Sezonluk.html linguist-documentation
+# GitHub dil istatistiği: belgeler kod sayılmaz; böylece depo dili Dart görünür.
 docs/** linguist-documentation
