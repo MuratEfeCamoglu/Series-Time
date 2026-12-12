@@ -66,6 +66,8 @@ class ReactionsSection extends ConsumerWidget {
                 GridView.count(
                   crossAxisCount: AppSpacing.reactionGridColumns,
                   shrinkWrap: true,
+                  // Varsayılan dolgu MediaQuery üst boşluğunu ekler; başlığın altında boşluk açıyordu.
+                  padding: EdgeInsets.zero,
                   physics: const NeverScrollableScrollPhysics(),
                   mainAxisSpacing: AppSpacing.sm,
                   crossAxisSpacing: AppSpacing.sm,

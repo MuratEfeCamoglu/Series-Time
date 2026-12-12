@@ -71,7 +71,9 @@ class AppShell extends ConsumerWidget {
           label: l10n.tabShows,
         ),
         NavigationDestination(
-          icon: const Icon(Icons.search),
+          // Pusula: üst çubuktaki arama simgesiyle karışmasın.
+          icon: const Icon(Icons.explore_outlined),
+          selectedIcon: const Icon(Icons.explore),
           label: l10n.tabDiscover,
         ),
         NavigationDestination(

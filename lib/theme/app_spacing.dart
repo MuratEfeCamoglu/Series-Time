@@ -81,7 +81,7 @@ abstract final class AppSpacing {
   static const double spoilerBlurSigma = 6;
   static const double castPhotoSize = 64;
   static const double castCardWidth = 88;
-  static const double castRowHeight = 150;
+  static const double castRowHeight = 124;
   static const double reactionEmojiSize = 28;
   static const double avatarSmall = 36;
   static const double reactionTileAspectRatio = 0.85;

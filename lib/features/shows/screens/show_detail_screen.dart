@@ -88,14 +88,34 @@ class _DetailBody extends StatelessWidget {
             expandedHeight: AppSpacing.detailBackdropHeight,
             title: Text(show.name),
             flexibleSpace: FlexibleSpaceBar(
-              background: backdrop == null
-                  ? ColoredBox(color: AppColors.surface)
-                  : CachedNetworkImage(
+              background: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (backdrop == null)
+                    ColoredBox(color: AppColors.surface)
+                  else
+                    CachedNetworkImage(
                       imageUrl: backdrop,
                       fit: BoxFit.cover,
                       errorWidget: (_, _, _) =>
                           ColoredBox(color: AppColors.surface),
                     ),
+                  // Başlık ve geri düğmesi açık renkli görselde de okunsun; alt kenar zemine geçer.
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          AppColors.scrimTop,
+                          AppColors.scrimClear,
+                          AppColors.background,
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           SliverPadding(
@@ -244,7 +264,8 @@ class _AboutTab extends ConsumerWidget {
               data: (cast) => cast.isEmpty
                   ? Text(l10n.showCastEmpty, style: AppTextStyles.bodySecondary)
                   : SizedBox(
-                      height: AppSpacing.castRowHeight,
+                      height: MediaQuery.textScalerOf(context)
+                          .scale(AppSpacing.castRowHeight),
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: cast.length,
@@ -308,6 +329,7 @@ class _PosterPicker extends ConsumerWidget {
             }
             return GridView.builder(
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: AppSpacing.posterGridColumns,

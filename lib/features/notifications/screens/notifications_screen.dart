@@ -199,14 +199,22 @@ class _NotificationTile extends ConsumerWidget {
 
     return ListTile(
       tileColor: n.isUnread ? AppColors.surface : null,
-      leading: n.type == NotificationType.badgeEarned
-          ? Icon(Icons.emoji_events, color: AppColors.accent)
-          : ProfileAvatar(
-              size: AppSpacing.minTapTarget,
-              url: avatarPath == null
-                  ? null
-                  : ref.read(profileRepositoryProvider).avatarUrl(avatarPath),
-            ),
+      // İzleme satırlarındaki sahne görseliyle aynı genişlik: metinler tek hizada başlar.
+      leading: SizedBox(
+        width: AppSpacing.feedStillWidth,
+        child: Center(
+          child: n.type == NotificationType.badgeEarned
+              ? Icon(Icons.emoji_events, color: AppColors.accent)
+              : ProfileAvatar(
+                  size: AppSpacing.minTapTarget,
+                  url: avatarPath == null
+                      ? null
+                      : ref
+                            .read(profileRepositoryProvider)
+                            .avatarUrl(avatarPath),
+                ),
+        ),
+      ),
       title: Text(text, style: AppTextStyles.body),
       subtitle: Text(
         formatLongDate(n.createdAt.toLocal()),
