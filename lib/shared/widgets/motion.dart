@@ -43,7 +43,9 @@ class _PressScaleState extends State<PressScale> {
 }
 
 /// Liste ve ızgara öğelerinin ilk görünüşte sırayla solarak aşağıdan kayması.
-/// [index] gecikmeyi belirler; ilk birkaç öğeden sonrası beklemeden gelir.
+/// [index] gecikmeyi belirler. Yalnızca ilk [AppMotion.staggeredItems] öğe ve liste
+/// henüz kaydırılmamışken oynar: kaydırırken ekrana giren (ya da geri dönülünce
+/// yeniden kurulan) öğeler tekrar solarsa liste titrer ve kasıyor hissi verir.
 class EntranceAnimation extends StatefulWidget {
   const EntranceAnimation({
     super.key,
@@ -85,11 +87,21 @@ class _EntranceAnimationState extends State<EntranceAnimation>
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_controller.isAnimating || _controller.isCompleted) return;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (MediaQuery.disableAnimationsOf(context) ||
+        widget.index >= AppMotion.staggeredItems ||
+        _scrolled()) {
       _controller.value = 1;
     } else {
       _controller.forward();
     }
+  }
+
+  bool _scrolled() {
+    final position = Scrollable.maybeOf(context)?.position;
+    return position != null &&
+        position.hasPixels &&
+        position.hasContentDimensions &&
+        position.pixels > position.minScrollExtent;
   }
 
   @override

@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +15,7 @@ import '../../tracking/providers.dart';
 import '../data/models.dart';
 import '../logic.dart';
 import '../screens/season_screen.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// Geniş bölüm bandı: sahne görseli, üstünde "S01 | B03 · ad" ve tarih (F4a görsel düzen).
 /// [trailing] sağ alttaki işaret düğmesi; [label] verilirse bölüm yerine o yazılır
@@ -51,7 +51,9 @@ class EpisodeBanner extends StatelessWidget {
         ].join(' · ');
 
     return SizedBox(
-      height: AppSpacing.nextEpisodeBannerHeight,
+      // Büyük yazı boyutunda iki satır başlık ve tarih sığsın diye bant da büyür.
+      height: MediaQuery.textScalerOf(context)
+          .scale(AppSpacing.nextEpisodeBannerHeight),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(AppSpacing.posterRadius),
         child: Material(
@@ -63,10 +65,9 @@ class EpisodeBanner extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 if (image != null)
-                  CachedNetworkImage(
-                    imageUrl: image,
-                    fit: BoxFit.cover,
-                    errorWidget: (_, _, _) => const SizedBox.shrink(),
+                  AppNetworkImage(
+                    url: image,
+                    fallback: const SizedBox.shrink(),
                   ),
                 // Yazı görselin üstünde okunabilsin.
                 const DecoratedBox(

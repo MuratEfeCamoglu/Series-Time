@@ -135,13 +135,16 @@ class _Shelf extends ConsumerWidget {
                     horizontal: AppSpacing.md,
                   ),
                   sliver: SliverGrid.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: AppSpacing.medalGridColumns,
-                          mainAxisSpacing: AppSpacing.md,
-                          crossAxisSpacing: AppSpacing.sm,
-                          childAspectRatio: AppSpacing.medalTileAspectRatio,
-                        ),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: AppSpacing.columnsFor(
+                        MediaQuery.sizeOf(context).width,
+                        AppSpacing.medalGridColumns,
+                        AppSpacing.medalTileMaxWidth,
+                      ),
+                      mainAxisSpacing: AppSpacing.md,
+                      crossAxisSpacing: AppSpacing.sm,
+                      childAspectRatio: AppSpacing.medalTileAspectRatio,
+                    ),
                     itemCount: rack.shows.length,
                     itemBuilder: (context, index) {
                       final badge = rack.shows[index];

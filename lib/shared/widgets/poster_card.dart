@@ -1,10 +1,10 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/tmdb_image.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import 'motion.dart';
+import 'app_network_image.dart';
 
 /// 2:3 oranlı, köşeleri yuvarlatılmış dizi afişi. Afiş yoksa dizi adı yazılı boş kart.
 class PosterCard extends StatelessWidget {
@@ -57,12 +57,7 @@ class PosterCard extends StatelessWidget {
               onTap: onTap,
               child: url == null
                   ? placeholder
-                  : CachedNetworkImage(
-                      imageUrl: url,
-                      fit: BoxFit.cover,
-                      placeholder: (_, _) => placeholder,
-                      errorWidget: (_, _, _) => placeholder,
-                    ),
+                  : AppNetworkImage(url: url, fallback: placeholder),
             ),
           ),
         ),

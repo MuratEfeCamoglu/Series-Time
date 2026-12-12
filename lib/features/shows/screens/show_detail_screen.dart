@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +24,7 @@ import '../logic.dart';
 import '../providers.dart';
 import '../widgets/episode_banner.dart';
 import 'season_screen.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// Dizi detayı (F4): arka plan, afiş, ad, yıl, durum, listeye ekleme/çıkarma; Hakkında
 /// (özet) ve Bölümler (sıradaki bölüm, sezon kartları) sekmeleri.
@@ -88,14 +88,32 @@ class _DetailBody extends StatelessWidget {
             expandedHeight: AppSpacing.detailBackdropHeight,
             title: Text(show.name),
             flexibleSpace: FlexibleSpaceBar(
-              background: backdrop == null
-                  ? ColoredBox(color: AppColors.surface)
-                  : CachedNetworkImage(
-                      imageUrl: backdrop,
-                      fit: BoxFit.cover,
-                      errorWidget: (_, _, _) =>
-                          ColoredBox(color: AppColors.surface),
+              background: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (backdrop == null)
+                    ColoredBox(color: AppColors.surface)
+                  else
+                    AppNetworkImage(
+                      url: backdrop,
+                      fallback: ColoredBox(color: AppColors.surface),
                     ),
+                  // Başlık ve geri düğmesi açık renkli görselde de okunsun; alt kenar zemine geçer.
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          AppColors.scrimTop,
+                          AppColors.scrimClear,
+                          AppColors.background,
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           SliverPadding(
@@ -244,7 +262,8 @@ class _AboutTab extends ConsumerWidget {
               data: (cast) => cast.isEmpty
                   ? Text(l10n.showCastEmpty, style: AppTextStyles.bodySecondary)
                   : SizedBox(
-                      height: AppSpacing.castRowHeight,
+                      height: MediaQuery.textScalerOf(context)
+                          .scale(AppSpacing.castRowHeight),
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: cast.length,
@@ -308,9 +327,14 @@ class _PosterPicker extends ConsumerWidget {
             }
             return GridView.builder(
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: AppSpacing.posterGridColumns,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: AppSpacing.columnsFor(
+                  MediaQuery.sizeOf(context).width,
+                  AppSpacing.posterGridColumns,
+                  AppSpacing.posterTileMaxWidth,
+                ),
                 mainAxisSpacing: AppSpacing.sm,
                 crossAxisSpacing: AppSpacing.sm,
                 childAspectRatio: AppSpacing.posterAspectRatio,

@@ -38,6 +38,13 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         titleTextStyle: AppTextStyles.title,
       ),
+      // Varsayılan ayırıcı açık gri; koyu temada sekmelerin altında parlak çizgi oluşturuyordu.
+      tabBarTheme: TabBarThemeData(
+        dividerColor: AppColors.border,
+        labelColor: AppColors.accent,
+        unselectedLabelColor: AppColors.textSecondary,
+        indicatorColor: AppColors.accent,
+      ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: AppColors.surface,
         indicatorColor: AppColors.surfaceAlt,

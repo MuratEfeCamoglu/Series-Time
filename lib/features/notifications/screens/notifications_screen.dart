@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +23,7 @@ import '../providers.dart';
 import '../../badges/logic.dart';
 import '../../badges/widgets/badge_texts.dart';
 import '../widgets/friends_feed_tab.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// Bildirimler sekmesi (F13f): **Ben** (bildirimler ve kendi izlemelerin, son 90 gün; açılınca
 /// hepsi okundu) ve **Arkadaşlar**.
@@ -135,12 +135,7 @@ class _WatchTile extends StatelessWidget {
           height: AppSpacing.feedStillWidth / AppSpacing.stillAspectRatio,
           child: url == null
               ? ColoredBox(color: AppColors.surfaceAlt)
-              : CachedNetworkImage(
-                  imageUrl: url,
-                  fit: BoxFit.cover,
-                  errorWidget: (_, _, _) =>
-                      ColoredBox(color: AppColors.surfaceAlt),
-                ),
+              : AppNetworkImage(url: url),
         ),
       ),
       title: Text(text, style: AppTextStyles.body),
@@ -199,14 +194,22 @@ class _NotificationTile extends ConsumerWidget {
 
     return ListTile(
       tileColor: n.isUnread ? AppColors.surface : null,
-      leading: n.type == NotificationType.badgeEarned
-          ? Icon(Icons.emoji_events, color: AppColors.accent)
-          : ProfileAvatar(
-              size: AppSpacing.minTapTarget,
-              url: avatarPath == null
-                  ? null
-                  : ref.read(profileRepositoryProvider).avatarUrl(avatarPath),
-            ),
+      // İzleme satırlarındaki sahne görseliyle aynı genişlik: metinler tek hizada başlar.
+      leading: SizedBox(
+        width: AppSpacing.feedStillWidth,
+        child: Center(
+          child: n.type == NotificationType.badgeEarned
+              ? Icon(Icons.emoji_events, color: AppColors.accent)
+              : ProfileAvatar(
+                  size: AppSpacing.minTapTarget,
+                  url: avatarPath == null
+                      ? null
+                      : ref
+                            .read(profileRepositoryProvider)
+                            .avatarUrl(avatarPath),
+                ),
+        ),
+      ),
       title: Text(text, style: AppTextStyles.body),
       subtitle: Text(
         formatLongDate(n.createdAt.toLocal()),

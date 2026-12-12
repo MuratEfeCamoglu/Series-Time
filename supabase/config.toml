@@ -36,7 +36,7 @@ enable_signup = true
 enable_confirmations = true
 double_confirm_changes = true
 
-[inbucket]
+[local_smtp]
 # Yerel doğrulama / şifre sıfırlama e-postaları bu arayüzde görünür.
 enabled = true
 port = 54324

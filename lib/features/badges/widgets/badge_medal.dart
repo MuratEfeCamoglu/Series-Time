@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/tmdb_image.dart';
@@ -8,6 +7,7 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import '../data/models.dart';
 import '../logic.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 // Kazanılmamış rozet gri gösterilir (F14): görselin renkleri ışıklılığa indirgenir.
 const _grayscale = ColorFilter.matrix([
@@ -156,13 +156,10 @@ class ShowBadgeMedal extends StatelessWidget {
                 color: AppColors.surfaceAlt,
                 child: Icon(Icons.live_tv, color: AppColors.textSecondary),
               )
-            : CachedNetworkImage(
-                imageUrl: url,
-                fit: BoxFit.cover,
+            : AppNetworkImage(
+                url: url,
                 // Afişin üst kısmı (genelde yüzler/başlık) madalyonda görünsün.
                 alignment: Alignment.topCenter,
-                errorWidget: (_, _, _) =>
-                    ColoredBox(color: AppColors.surfaceAlt),
               ),
       ),
     );

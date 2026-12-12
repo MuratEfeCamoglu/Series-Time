@@ -218,13 +218,16 @@ class _SuggestionsGrid extends ConsumerWidget {
                     horizontal: AppSpacing.md,
                   ),
                   sliver: SliverGrid.builder(
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: AppSpacing.posterGridColumns,
-                          mainAxisSpacing: AppSpacing.sm,
-                          crossAxisSpacing: AppSpacing.sm,
-                          childAspectRatio: AppSpacing.posterAspectRatio,
-                        ),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: AppSpacing.columnsFor(
+                        MediaQuery.sizeOf(context).width,
+                        AppSpacing.posterGridColumns,
+                        AppSpacing.posterTileMaxWidth,
+                      ),
+                      mainAxisSpacing: AppSpacing.sm,
+                      crossAxisSpacing: AppSpacing.sm,
+                      childAspectRatio: AppSpacing.posterAspectRatio,
+                    ),
                     itemCount: shows.length,
                     itemBuilder: (context, index) => EntranceAnimation(
                       index: index,

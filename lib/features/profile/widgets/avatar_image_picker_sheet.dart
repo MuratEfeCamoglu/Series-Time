@@ -1,16 +1,15 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/tmdb_image.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/error_view.dart';
-import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_text_styles.dart';
 import '../../shows/data/models.dart';
 import '../../shows/providers.dart';
 import 'show_chooser.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// F2 dizi görselinden avatar: önce dizi (listeden veya aramayla), sonra o dizinin arka plan
 /// ve afiş görselleri. Seçilen görselin TMDB yolunu döner; kırpma sonra yapılır.
@@ -83,8 +82,12 @@ class _Images extends ConsumerWidget {
             }
             return GridView.builder(
               padding: const EdgeInsets.all(AppSpacing.md),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: AppSpacing.posterGridColumns,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: AppSpacing.columnsFor(
+                  MediaQuery.sizeOf(context).width,
+                  AppSpacing.posterGridColumns,
+                  AppSpacing.posterTileMaxWidth,
+                ),
                 mainAxisSpacing: AppSpacing.sm,
                 crossAxisSpacing: AppSpacing.sm,
               ),
@@ -99,11 +102,8 @@ class _Images extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(
                       AppSpacing.posterRadius,
                     ),
-                    child: CachedNetworkImage(
-                      imageUrl: tmdbImageUrl(paths[index], TmdbImageSize.w300)!,
-                      fit: BoxFit.cover,
-                      errorWidget: (_, _, _) =>
-                          ColoredBox(color: AppColors.surfaceAlt),
+                    child: AppNetworkImage(
+                      url: tmdbImageUrl(paths[index], TmdbImageSize.w300)!,
                     ),
                   ),
                 ),

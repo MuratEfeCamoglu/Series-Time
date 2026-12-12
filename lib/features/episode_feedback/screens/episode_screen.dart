@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,6 +21,7 @@ import '../widgets/comments_section.dart';
 import '../widgets/rating_section.dart';
 import '../widgets/reactions_section.dart';
 import '../widgets/star_section.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// Bölüm Sonrası ekranı (`/episode/:id`): sahne görseli, İzlendi düğmesi, tepki (F9),
 /// bölümün yıldızı (F10), yorumlar (F11).
@@ -114,12 +114,10 @@ class _EpisodeBody extends ConsumerWidget {
                 if (still == null)
                   ColoredBox(color: AppColors.surface)
                 else
-                  CachedNetworkImage(
+                  AppNetworkImage(
                     key: const Key('episode.still'),
-                    imageUrl: still,
-                    fit: BoxFit.cover,
-                    errorWidget: (_, _, _) =>
-                        ColoredBox(color: AppColors.surface),
+                    url: still,
+                    fallback: ColoredBox(color: AppColors.surface),
                   ),
                 // Başlık ve geri düğmesi görselin üstünde okunabilsin.
                 DecoratedBox(

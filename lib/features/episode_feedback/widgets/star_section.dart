@@ -61,7 +61,9 @@ class _Voting extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          height: AppSpacing.castRowHeight,
+          // Yazı büyütülünce iki satırlık ad taşmasın diye satır da ölçeklenir.
+          height: MediaQuery.textScalerOf(context)
+              .scale(AppSpacing.castRowHeight),
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: cast.length,

@@ -8,6 +8,7 @@ import '../../../shared/widgets/error_view.dart';
 import '../../../shared/widgets/motion.dart';
 import '../../../shared/widgets/poster_card.dart';
 import '../../../theme/app_spacing.dart';
+import '../../../theme/app_text_styles.dart';
 import '../providers.dart';
 import '../widgets/on_the_air_row.dart';
 import '../widgets/suggest_card.dart';
@@ -62,19 +63,34 @@ class _PopularGrid extends ConsumerWidget {
           ...popular.when(
             data: (state) => [
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                // "Şu an yayında" başlığıyla aynı stil ve satırdan ayrık.
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.lg,
+                  AppSpacing.md,
+                  0,
+                ),
                 sliver: SliverToBoxAdapter(
                   child: Text(
                     l10n.discoverPopularTitle,
-                    style: Theme.of(context).textTheme.titleMedium,
+                    style: AppTextStyles.title,
                   ),
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.all(AppSpacing.md),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  AppSpacing.md,
+                ),
                 sliver: SliverGrid.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: AppSpacing.posterGridColumns,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: AppSpacing.columnsFor(
+                      MediaQuery.sizeOf(context).width,
+                      AppSpacing.posterGridColumns,
+                      AppSpacing.posterTileMaxWidth,
+                    ),
                     mainAxisSpacing: AppSpacing.sm,
                     crossAxisSpacing: AppSpacing.sm,
                     childAspectRatio: AppSpacing.posterAspectRatio,

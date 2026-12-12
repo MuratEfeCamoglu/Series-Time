@@ -45,6 +45,11 @@ void main() {
   testWidgets(
     'arama kutusu boşken trend diziler 3\'lü ızgarada görünür (F3d)',
     (tester) async {
+      // Telefon genişliği: ızgara geniş ekranda sütun ekler.
+      tester.view
+        ..physicalSize = const Size(400, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await _openDiscover(
         tester,
         trending: [for (var i = 1; i <= 3; i++) Show(id: i, name: 'Trend $i')],

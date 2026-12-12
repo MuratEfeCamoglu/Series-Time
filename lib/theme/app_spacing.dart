@@ -23,6 +23,20 @@ abstract final class AppSpacing {
   static const double sheetHeightFactor = 0.75;
 
   static const int posterGridColumns = 3;
+
+  /// Izgaralar telefonda tasarımdaki sütun sayısını korur; geniş ekranda (büyük telefon
+  /// yatayı, katlanabilir) öğe bu genişliği aşmasın diye sütun eklenir.
+  static const double posterTileMaxWidth = 150;
+  static const double medalTileMaxWidth = 150;
+  static const double profileTileMaxWidth = 110;
+  static const double coverTileMaxWidth = 260;
+  static const double reactionTileMaxWidth = 100;
+
+  static int columnsFor(double width, int base, double tileMaxWidth) {
+    final fit = (width / tileMaxWidth).floor();
+    return fit > base ? fit : base;
+  }
+
   static const double posterThumbWidth = 46;
   static const double detailPosterWidth = 110;
   static const double detailBackdropHeight = 220;
@@ -81,7 +95,7 @@ abstract final class AppSpacing {
   static const double spoilerBlurSigma = 6;
   static const double castPhotoSize = 64;
   static const double castCardWidth = 88;
-  static const double castRowHeight = 150;
+  static const double castRowHeight = 124;
   static const double reactionEmojiSize = 28;
   static const double avatarSmall = 36;
   static const double reactionTileAspectRatio = 0.85;

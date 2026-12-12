@@ -44,9 +44,10 @@ Future<TestBackend> _openProfile(
   UserStats stats = const UserStats(watchedEpisodes: 0, watchMinutes: 0),
   List<WatchlistItem> watchlist = const [],
 }) async {
-  // Profil uzun bir sayfa; kartlar ve dizi satırı ilk ekranda çizilsin.
+  // Profil uzun bir sayfa; kartlar ve dizi satırı ilk ekranda çizilsin. Genişlik
+  // telefon boyutunda: ızgaralar geniş ekranda sütun ekler.
   tester.view
-    ..physicalSize = const Size(800, 1600)
+    ..physicalSize = const Size(400, 1600)
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final backend = TestBackend();

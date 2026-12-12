@@ -108,18 +108,24 @@ class WatchlistSection extends ConsumerWidget {
     if (layout == WatchlistLayout.grid)
       SliverPadding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        sliver: SliverGrid.builder(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: AppSpacing.posterGridColumns,
-            mainAxisSpacing: AppSpacing.md,
-            crossAxisSpacing: AppSpacing.sm,
-            childAspectRatio: AppSpacing.watchlistGridAspectRatio,
-          ),
-          itemCount: items.length,
-          itemBuilder: (context, index) => WatchlistTile(
-            key: ValueKey(items[index].showId),
-            item: items[index],
-            layout: layout,
+        sliver: SliverLayoutBuilder(
+          builder: (context, constraints) => SliverGrid.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: AppSpacing.columnsFor(
+                constraints.crossAxisExtent,
+                AppSpacing.posterGridColumns,
+                AppSpacing.posterTileMaxWidth,
+              ),
+              mainAxisSpacing: AppSpacing.md,
+              crossAxisSpacing: AppSpacing.sm,
+              childAspectRatio: AppSpacing.watchlistGridAspectRatio,
+            ),
+            itemCount: items.length,
+            itemBuilder: (context, index) => WatchlistTile(
+              key: ValueKey(items[index].showId),
+              item: items[index],
+              layout: layout,
+            ),
           ),
         ),
       )

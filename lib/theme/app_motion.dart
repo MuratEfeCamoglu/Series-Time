@@ -10,6 +10,9 @@ abstract final class AppMotion {
   static const launchIconScale = 1.35;
   static const double launchIconSize = 160;
 
+  /// Ağ görselinin belirmesi; kısa tutulur ki kaydırırken titreşim olmasın.
+  static const imageFade = Duration(milliseconds: 180);
+
   /// Basılı afiş/kartın küçülmesi.
   static const press = Duration(milliseconds: 120);
   static const pressScale = 0.95;
