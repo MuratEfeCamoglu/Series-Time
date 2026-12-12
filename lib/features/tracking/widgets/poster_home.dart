@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +22,7 @@ import '../logic.dart';
 import '../providers.dart';
 import 'status_sheet.dart';
 import 'watchlist_tile.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// F6(k) Afiş görünümü: üstte büyük görsel, bölümlere kaydıran çipler ve yatay afiş satırları.
 class PosterHome extends ConsumerStatefulWidget {
@@ -210,10 +210,9 @@ class _Hero extends StatelessWidget {
             if (url == null)
               ColoredBox(color: AppColors.surface)
             else
-              CachedNetworkImage(
-                imageUrl: url,
-                fit: BoxFit.cover,
-                errorWidget: (_, _, _) => ColoredBox(color: AppColors.surface),
+              AppNetworkImage(
+                url: url,
+                fallback: ColoredBox(color: AppColors.surface),
               ),
             DecoratedBox(
               decoration: BoxDecoration(

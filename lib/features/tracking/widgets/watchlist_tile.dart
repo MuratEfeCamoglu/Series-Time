@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +16,7 @@ import '../logic.dart';
 import '../providers.dart';
 import 'status_sheet.dart';
 import 'status_style.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// Sıradaki öğesi (F6b, F6d): afiş, sıradaki bölüm kodu, grup renginde ilerleme çubuğu ve
 /// onay düğmesi. Uzun basınca durum menüsü açılır (F6j).
@@ -193,12 +193,7 @@ class _ListCard extends StatelessWidget {
                           color: AppColors.textSecondary,
                         ),
                       )
-                    : CachedNetworkImage(
-                        imageUrl: image,
-                        fit: BoxFit.cover,
-                        errorWidget: (_, _, _) =>
-                            ColoredBox(color: AppColors.surfaceAlt),
-                      ),
+                    : AppNetworkImage(url: image),
               ),
             ),
             Expanded(

@@ -109,8 +109,12 @@ class ShowProgressGrid extends StatelessWidget {
     return GridView.builder(
       padding: const EdgeInsets.all(AppSpacing.md),
       physics: const AlwaysScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: AppSpacing.posterGridColumns,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: AppSpacing.columnsFor(
+          MediaQuery.sizeOf(context).width,
+          AppSpacing.posterGridColumns,
+          AppSpacing.posterTileMaxWidth,
+        ),
         mainAxisSpacing: AppSpacing.md,
         crossAxisSpacing: AppSpacing.sm,
         childAspectRatio: AppSpacing.progressGridAspectRatio,

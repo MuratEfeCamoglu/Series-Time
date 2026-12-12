@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +30,7 @@ import '../providers.dart';
 import 'profile_actions_menu.dart';
 import 'profile_avatar.dart';
 import 'social_link_button.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// F8 profil düzeni. Başka kullanıcının profili de (F12) bu düzeni kullanır; o zaman
 /// Ayarlar yerine "Takip et" ve şikayet/engelle menüsü gelir.
@@ -204,7 +204,11 @@ class _ProfileViewState extends ConsumerState<ProfileView> {
           else
             SliverShowProgressGrid(
               shows: filtered,
-              columns: AppSpacing.profileGridColumns,
+              columns: AppSpacing.columnsFor(
+                MediaQuery.sizeOf(context).width,
+                AppSpacing.profileGridColumns,
+                AppSpacing.profileTileMaxWidth,
+              ),
               heroScope: 'myShows',
             ),
         ],
@@ -242,11 +246,10 @@ class _HeaderBackground extends ConsumerWidget {
         if (url == null)
           ColoredBox(color: AppColors.surface)
         else
-          CachedNetworkImage(
+          AppNetworkImage(
             key: const Key('profile.cover'),
-            imageUrl: url,
-            fit: BoxFit.cover,
-            errorWidget: (_, _, _) => ColoredBox(color: AppColors.surface),
+            url: url,
+            fallback: ColoredBox(color: AppColors.surface),
           ),
         // Kapak net görünür; yalnızca üstte simgeler, altta yazılar okunsun diye kararır
         // (kullanıcı kararı 2026-10-18).
@@ -485,12 +488,7 @@ class _RecentActivity extends StatelessWidget {
                       width: AppSpacing.recentStillWidth,
                       child: url == null
                           ? ColoredBox(color: AppColors.surfaceAlt)
-                          : CachedNetworkImage(
-                              imageUrl: url,
-                              fit: BoxFit.cover,
-                              errorWidget: (_, _, _) =>
-                                  ColoredBox(color: AppColors.surfaceAlt),
-                            ),
+                          : AppNetworkImage(url: url),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xs),

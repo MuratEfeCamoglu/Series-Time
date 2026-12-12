@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// Yuvarlak avatar. Öncelik: henüz yüklenmemiş seçim ([bytes]) → [url] → boş simge.
 class ProfileAvatar extends StatelessWidget {
@@ -31,12 +31,7 @@ class ProfileAvatar extends StatelessWidget {
     if (picked != null) {
       image = Image.memory(picked, fit: BoxFit.cover);
     } else if (remote != null) {
-      image = CachedNetworkImage(
-        imageUrl: remote,
-        fit: BoxFit.cover,
-        placeholder: (_, _) => placeholder,
-        errorWidget: (_, _, _) => placeholder,
-      );
+      image = AppNetworkImage(url: remote, fallback: placeholder);
     } else {
       image = placeholder;
     }

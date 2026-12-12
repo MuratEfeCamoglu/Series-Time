@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +15,7 @@ import '../../shows/logic.dart';
 import '../data/models.dart';
 import '../logic.dart';
 import '../providers.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// Diziler sayfasının Yaklaşan bölümü (F7): ilk [upcomingPreviewCount] bölüm, "Tümünü göster"
 /// ile 90 günün hepsi; tarih başlıklarıyla. Sliver olarak döner.
@@ -172,12 +172,7 @@ class _UpcomingRow extends StatelessWidget {
                         color: AppColors.textSecondary,
                       ),
                     )
-                  : CachedNetworkImage(
-                      imageUrl: image,
-                      fit: BoxFit.cover,
-                      errorWidget: (_, _, _) =>
-                          ColoredBox(color: AppColors.surfaceAlt),
-                    ),
+                  : AppNetworkImage(url: image),
             ),
             Expanded(
               child: Padding(

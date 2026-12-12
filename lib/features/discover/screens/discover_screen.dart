@@ -85,8 +85,12 @@ class _PopularGrid extends ConsumerWidget {
                   AppSpacing.md,
                 ),
                 sliver: SliverGrid.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: AppSpacing.posterGridColumns,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: AppSpacing.columnsFor(
+                      MediaQuery.sizeOf(context).width,
+                      AppSpacing.posterGridColumns,
+                      AppSpacing.posterTileMaxWidth,
+                    ),
                     mainAxisSpacing: AppSpacing.sm,
                     crossAxisSpacing: AppSpacing.sm,
                     childAspectRatio: AppSpacing.posterAspectRatio,

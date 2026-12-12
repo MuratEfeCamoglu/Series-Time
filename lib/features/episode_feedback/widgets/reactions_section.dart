@@ -64,7 +64,7 @@ class ReactionsSection extends ConsumerWidget {
                 Text(l10n.reactionsTitle, style: AppTextStyles.title),
                 const SizedBox(height: AppSpacing.sm),
                 GridView.count(
-                  crossAxisCount: AppSpacing.reactionGridColumns,
+                  crossAxisCount: _columns(MediaQuery.sizeOf(context).width),
                   shrinkWrap: true,
                   // Varsayılan dolgu MediaQuery üst boşluğunu ekler; başlığın altında boşluk açıyordu.
                   padding: EdgeInsets.zero,
@@ -91,6 +91,17 @@ class ReactionsSection extends ConsumerWidget {
             onRetry: () => ref.invalidate(reactionsProvider(episodeId)),
           ),
         );
+  }
+
+  /// 12 tepki eşit satırlara bölünsün diye sütun sayısı 12'nin böleni seçilir;
+  /// 5 sütunda son satır yarım kalıyordu.
+  static int _columns(double width) {
+    final fit = AppSpacing.columnsFor(
+      width,
+      AppSpacing.reactionGridColumns,
+      AppSpacing.reactionTileMaxWidth,
+    );
+    return fit >= 6 ? 6 : AppSpacing.reactionGridColumns;
   }
 
   Future<void> _tap(
@@ -140,34 +151,41 @@ class _ReactionTile extends StatelessWidget {
               key: Key('reaction.${type.name}'),
               borderRadius: BorderRadius.circular(AppSpacing.posterRadius),
               onTap: onTap,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    _emoji[type]!,
-                    style: const TextStyle(
-                      fontSize: AppSpacing.reactionEmojiSize,
-                    ),
-                  ),
-                  Text(
-                    reactionLabel(l10n, type),
-                    style: AppTextStyles.caption.copyWith(
-                      color: selected
-                          ? AppColors.onAccent
-                          : AppColors.textPrimary,
-                    ),
-                  ),
-                  if (value != null)
-                    Text(
-                      l10n.percent(value),
-                      key: Key('reaction.${type.name}.percent'),
-                      style: AppTextStyles.caption.copyWith(
-                        color: selected
-                            ? AppColors.onAccent
-                            : AppColors.textSecondary,
+              // Kutu oranı sabit; büyük yazı boyutunda ve dar ekranda taşmasın diye küçülür.
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.xs),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _emoji[type]!,
+                        style: const TextStyle(
+                          fontSize: AppSpacing.reactionEmojiSize,
+                        ),
                       ),
-                    ),
-                ],
+                      Text(
+                        reactionLabel(l10n, type),
+                        style: AppTextStyles.caption.copyWith(
+                          color: selected
+                              ? AppColors.onAccent
+                              : AppColors.textPrimary,
+                        ),
+                      ),
+                      if (value != null)
+                        Text(
+                          l10n.percent(value),
+                          key: Key('reaction.${type.name}.percent'),
+                          style: AppTextStyles.caption.copyWith(
+                            color: selected
+                                ? AppColors.onAccent
+                                : AppColors.textSecondary,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),

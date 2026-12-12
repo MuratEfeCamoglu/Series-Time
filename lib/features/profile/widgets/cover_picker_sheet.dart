@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,6 +10,7 @@ import '../../../theme/app_text_styles.dart';
 import '../../shows/data/models.dart';
 import '../../shows/providers.dart';
 import 'show_chooser.dart';
+import '../../../shared/widgets/app_network_image.dart';
 
 /// Sayfadan dönen seçim; [show] null ise "Otomatik" (V9: son izlenen dizinin arka planı).
 class CoverSelection {
@@ -103,8 +103,12 @@ class _Backdrops extends ConsumerWidget {
                 )
               : GridView.builder(
                   padding: const EdgeInsets.all(AppSpacing.md),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: AppSpacing.coverGridColumns,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: AppSpacing.columnsFor(
+                      MediaQuery.sizeOf(context).width,
+                      AppSpacing.coverGridColumns,
+                      AppSpacing.coverTileMaxWidth,
+                    ),
                     mainAxisSpacing: AppSpacing.sm,
                     crossAxisSpacing: AppSpacing.sm,
                     childAspectRatio: AppSpacing.coverThumbAspectRatio,
@@ -130,14 +134,8 @@ class _Backdrops extends ConsumerWidget {
                           child: Stack(
                             fit: StackFit.expand,
                             children: [
-                              CachedNetworkImage(
-                                imageUrl: tmdbImageUrl(
-                                  path,
-                                  TmdbImageSize.w300,
-                                )!,
-                                fit: BoxFit.cover,
-                                errorWidget: (_, _, _) =>
-                                    ColoredBox(color: AppColors.surfaceAlt),
+                              AppNetworkImage(
+                                url: tmdbImageUrl(path, TmdbImageSize.w300)!,
                               ),
                               if (selected)
                                 Align(
